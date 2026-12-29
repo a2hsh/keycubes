@@ -245,11 +245,27 @@ def test_read_only_files(do, fails, folder, file, drives, request):
 		os.chmod(path, stat.S_IWRITE)
 
 
+def _can_write(folder):
+	"""Whether Windows lets this process create a file in the folder or move one there."""
+	outside = folder.parent / "probe"
+	outside.write_text("x")
+	for attempt in (lambda: (folder / "probe").write_text("x"), lambda: outside.rename(folder / "moved")):
+		try:
+			attempt()
+		except PermissionError:
+			continue
+		return True
+	outside.unlink()
+	return False
+
+
 def test_no_rights_to_the_folder(fails, folder, file):
 	user = "%s\\%s" % (os.environ["USERDOMAIN"], os.environ["USERNAME"])
 	target = folder / "to"
 	subprocess.run(["icacls", str(target), "/deny", user + ":(WD)"], check=True, capture_output=True)
 	try:
+		if _can_write(target):
+			pytest.skip("this account can write to the folder anyway, as an administrator with the right to restore files can")
 		for operation in ("copy", "move"):
 			fails("denied access", operation, file, target)
 	finally:
