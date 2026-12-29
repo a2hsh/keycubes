@@ -1,0 +1,28 @@
+name: Translate Keycubes
+description: Offer a translation, send one, or report a mistake in one
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Arabic. [Translating Keycubes](https://github.com/a2hsh/keycubes/blob/main/TRANSLATING.md) explains how it works, without programming.
+  - type: input
+    id: language
+    attributes:
+      label: Which language?
+    validations:
+      required: true
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: What do you want to do?
+      options:
+        - "I want to translate, and have not started"
+        - "I am sending a translation"
+        - "I found a mistake in a translation"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a mistake, write the text as it is and as it should be. To send a translation, put the file in a zip file and attach it here. It is public, with the name and email address that Poedit writes into it.

@@ -1,0 +1,53 @@
+name: Something does not work
+description: Report a problem with Keycubes
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Arabic. Everyone can read what you write here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Write the steps in order, and what NVDA said.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Which actions does the workflow have?
+      description: Name the actions in order, with the settings that matter. Leave out keys, passwords and private texts.
+  - type: input
+    id: keycubes
+    attributes:
+      label: Version of Keycubes
+      description: It is in the Add-on Store of NVDA, on the tab for installed add-ons.
+    validations:
+      required: true
+  - type: input
+    id: nvda
+    attributes:
+      label: Version of NVDA
+      description: In the NVDA menu, choose Help, then About.
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: Program or website where it happens
+      description: Leave this empty if it happens everywhere.
+  - type: textarea
+    id: log
+    attributes:
+      label: Lines from the NVDA log
+      description: >-
+        In the NVDA menu, choose Tools, then View log. Paste only the lines about the problem. The log can contain
+        what NVDA has read to you and what you have typed, so read the lines before you paste them.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private information
+      options:
+        - label: I have removed keys, passwords and private texts from this report.
+          required: true

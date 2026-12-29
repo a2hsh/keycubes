@@ -1,0 +1,47 @@
+name: For developers of add-ons
+description: Show an add-on with actions for Keycubes, offer an action, or ask about the interface for developers
+labels: [developers]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        The [developer guide](https://github.com/a2hsh/keycubes/blob/main/docs/developer-guide.md) shows how an add-on adds
+        actions of its own, and [API.md](https://github.com/a2hsh/keycubes/blob/main/API.md) is the reference.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - "My add-on has actions for Keycubes"
+        - "I offer an action to be built in"
+        - "Something is missing in the interface for developers"
+        - "A question about the interface for developers"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Say what your actions do and for whom, or what you are trying to build and where you got stuck.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code
+      description: The address of the repository.
+  - type: textarea
+    id: ids
+    attributes:
+      label: Ids of the actions
+      description: >-
+        Workflows store them, so they never change, also if an action is built into Keycubes later. For example
+        "myAddon.doThing".
+  - type: checkboxes
+    id: check
+    attributes:
+      label: If you offer an action to be built in
+      options:
+        - label: I wrote it, and it can be published under the GNU General Public License, version 2.
+        - label: It works with the keyboard and with NVDA, and does not block NVDA while it runs.
+        - label: Keys and private texts do not appear in errors or in the NVDA log.
