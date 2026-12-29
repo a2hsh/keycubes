@@ -6,6 +6,7 @@ import threading
 import time
 
 import pytest
+from keycubes_helpers import at_most
 
 #: A set with 4,000 rare characters.
 MANY_EMOJI = "[%s]" % "".join(chr(0x10000 + 2 * n) for n in range(4000))
@@ -107,7 +108,7 @@ def test_conditions_refuse_too(nvda, engine):
 	started = time.monotonic()
 	with pytest.raises(ValueError, match=REFUSED):
 		compare(" " * 1_500_000 + "x", "regex", r"\s+$")
-	assert time.monotonic() - started < 10
+	assert time.monotonic() - started < at_most(10)
 	assert compare("Total: 5 ", "regex", r"\s+$")
 
 

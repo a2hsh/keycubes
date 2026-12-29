@@ -7,6 +7,7 @@ import time
 import urllib.parse
 
 import pytest
+from keycubes_helpers import at_most
 
 
 @pytest.fixture
@@ -101,4 +102,4 @@ def test_megabytes_are_fast(private, text):
 	assert values.replace(text) == text
 	assert not values.occur_in([text])
 	# About 2 seconds; the limit only has to catch a search that grows with the square.
-	assert time.perf_counter() - start < 20
+	assert time.perf_counter() - start < at_most(20)

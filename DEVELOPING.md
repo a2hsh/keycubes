@@ -63,7 +63,7 @@ The name, version and supported NVDA versions are in `buildVars.py`. `.venv/Scri
 
 ## Automated builds
 
-`.github/workflows/build.yml` runs on GitHub for every push to `main` and every pull request. It runs the lint and the tests on Windows, checks the translations and builds the package. The package is under "Artifacts" on the page of the run, so a change can be tried before it is merged. The checks of the dialogs need a clone of NVDA and are not included: run them yourself, at least before a release.
+`.github/workflows/build.yml` runs on GitHub for every push to `main` and every pull request. It runs the lint and the tests on Windows, checks the translations and builds the package. The package is under "Artifacts" on the page of the run, so a change can be tried before it is merged. Limits of time in the tests go through `at_most` in `tests/keycubes_helpers.py`, because the computers of GitHub are much slower at times. The checks of the dialogs need a clone of NVDA and are not included: run them yourself, at least before a release.
 
 ## Branches and versions
 
@@ -76,7 +76,7 @@ The name, version and supported NVDA versions are in `buildVars.py`. `.venv/Scri
 ## Releases
 
 1. Set `addon_version` and `addon_changelog` in `buildVars.py`, update the translations, and run the checks of the dialogs.
-2. When `main` has passed, push a tag with the version. The workflow stops if the tag and `addon_version` differ.
+2. When the commit has passed on `main`, push a tag with the version. The tests do not run again. The workflow stops if the commit has not passed, or if the tag and `addon_version` differ.
 3. The workflow creates a draft of the release with the package under two names: with the version for the Add-on Store, and as `keycubes.nvda-addon` for the direct link to the latest version. It also has `keycubes.pot`, the file that translators start from. Install the package from the draft, write the notes, and publish it.
 4. Before 1.0.0, do not mark a release as a pre-release on GitHub, because the direct link leaves those out. After 1.0.0, mark betas as pre-releases, so that the link leads to the latest stable version.
 5. Submit the version to the [NVDA Add-on Store](https://github.com/nvaccess/addon-datastore/blob/master/docs/submitters/submissionGuide.md), in the channel beta or stable, with the link to the file that has the version in its name.

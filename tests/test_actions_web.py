@@ -10,6 +10,7 @@ import types
 import zlib
 
 import pytest
+from keycubes_helpers import at_most
 
 
 PAGE = """<!doctype html><html><head><title> A &amp; B
@@ -172,7 +173,7 @@ def test_overall_deadline(act, server, tmp_path, type_):
 	started = time.monotonic()
 	with pytest.raises(RuntimeError, match="in time"):
 		act(type_, url=server.url, path=str(tmp_path / "f"), timeout=1)
-	assert time.monotonic() - started < 2
+	assert time.monotonic() - started < at_most(2)
 	deadline = time.monotonic() + 3  # the helper thread cleans up right after
 	while list(tmp_path.iterdir()):
 		assert time.monotonic() < deadline
@@ -192,7 +193,7 @@ def test_stopping_the_workflow(act, engine, server):
 	started = time.monotonic()
 	with pytest.raises(engine.WorkflowCancelled):
 		act("webRequest", url=server.url, run=run)
-	assert time.monotonic() - started < 1
+	assert time.monotonic() - started < at_most(1)
 
 
 def test_which_timeout_applies(engine):
@@ -263,8 +264,8 @@ def test_many_empty_gzip_parts(act, server):
 	started = time.monotonic()
 	with _Watch() as watch, pytest.raises(RuntimeError, match="damaged"):
 		act("webRequest", url=server.url)
-	assert time.monotonic() - started < 2
-	assert watch.longest < 0.2
+	assert time.monotonic() - started < at_most(2)
+	assert watch.longest < at_most(0.2)
 
 
 def test_decompressing_ends_when_nobody_waits(engine):
@@ -533,7 +534,7 @@ def test_hostile_page_does_not_block_other_threads(engine, name):
 		page = _Page("http://x/")
 		page.read(_HOSTILE_PAGES[name], lambda: None)
 		assert not page.links and len(page.text) < 10**7 + 1
-	assert watch.longest < 0.2
+	assert watch.longest < at_most(0.2)
 
 
 def test_parsing_can_be_stopped(act, engine, server):
@@ -543,7 +544,7 @@ def test_parsing_can_be_stopped(act, engine, server):
 	started = time.monotonic()
 	with pytest.raises(engine.WorkflowCancelled):
 		act("webPage", url=server.url, mode="text", run=run)
-	assert time.monotonic() - started < 1.5
+	assert time.monotonic() - started < at_most(1.5)
 
 
 @pytest.mark.parametrize("padding", range(0, 24, 3))
@@ -576,7 +577,7 @@ def test_no_character_set_blocks_other_threads(engine):
 		headers["Content-Type"] = "text/html; charset=" + name
 		started = time.perf_counter()
 		assert decode_body(body, headers) == body.decode()
-		assert time.perf_counter() - started < 2
+		assert time.perf_counter() - started < at_most(2)
 
 
 def test_page_with_too_many_addresses(engine, monkeypatch):
@@ -685,7 +686,7 @@ def test_stopping_a_check_of_the_connection(engine, check, monkeypatch):
 	with pytest.raises(engine.WorkflowCancelled):
 		check("", subject="internet", run=run)
 	go_on.set()
-	assert time.monotonic() - started < 3
+	assert time.monotonic() - started < at_most(3)
 
 
 # -- the client itself -------------------------------------------------------

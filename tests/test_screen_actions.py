@@ -13,7 +13,7 @@ import types
 
 import pytest
 
-from keycubes_helpers import RecogImageInfo, action
+from keycubes_helpers import RecogImageInfo, action, at_most
 
 WINDOW = 100
 MENU = 200
@@ -523,7 +523,7 @@ def test_nvda_works_between_the_slices(screen, nvda, run, engine):
 		nvda.pump()
 		longest = max(longest, time.monotonic() - started)
 		time.sleep(0.001)
-	assert longest < 0.2  # a slice is 0.03, with room for a busy computer
+	assert longest < at_most(0.2)  # a slice is 0.03, with room for a busy computer
 	assert engine.is_running(workflow.id)
 	engine.cancel_all()
 	nvda.pump_until(lambda: not engine.is_running(workflow.id), timeout=1.0)

@@ -11,7 +11,7 @@ import types
 
 import pytest
 
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 
 @pytest.fixture
@@ -427,7 +427,7 @@ def test_long_scripts_are_checked_quickly(engine):
 		"for %i in (" + "a\n" * 300_000 + ") do echo a", ") do" * 200_000, "if " * 300_000, "^" * 500_000, "echo a & " * 100_000):  # fmt: skip
 		started = time.monotonic()
 		_script_command._check_places(script)
-		assert time.monotonic() - started < 5, script[:20]
+		assert time.monotonic() - started < at_most(5), script[:20]
 
 
 # -- a backslash at the end of a value ---------------------------------------
@@ -494,7 +494,7 @@ def test_a_million_backslashes(engine):
 	started = time.monotonic()
 	value = _shell.guard(re.compile("x"), [], lambda _value: True)("\\" * 1_000_000)
 	assert _shell.keep_end_backslashes(value + "a", '"') == "\\" * 1_000_000 + "a"
-	assert time.monotonic() - started < 1
+	assert time.monotonic() - started < at_most(1)
 
 
 @pytest.mark.parametrize(
@@ -563,7 +563,7 @@ def test_timeout_ends_the_whole_tree(act, tree):
 	started = time.monotonic()
 	with pytest.raises(TimeoutError, match="1.5 seconds"):
 		act("runScript", language="command", script=tree(30), timeoutMs=1500)
-	assert time.monotonic() - started < 4
+	assert time.monotonic() - started < at_most(4)
 	assert not any(_alive(pid) for pid in tree.pids())
 
 
@@ -582,7 +582,7 @@ def test_stopping_the_workflow_ends_the_tree(act, engine, tree, tmp_path):
 	started = time.monotonic()
 	with pytest.raises(engine.WorkflowCancelled):
 		act("runScript", language="command", script=tree(30), run=run)
-	assert time.monotonic() - started < 4
+	assert time.monotonic() - started < at_most(4)
 	assert not any(_alive(pid) for pid in tree.pids())
 
 
@@ -660,7 +660,7 @@ def test_programs_outlive_the_job(engine):
 def test_program_left_running_does_not_hold_the_workflow(act, tree):
 	started = time.monotonic()
 	assert act("runScript", language="command", script=tree(0)) == "started"
-	assert time.monotonic() - started < 5
+	assert time.monotonic() - started < at_most(5)
 	_parent, child = tree.pids()
 	try:
 		assert _alive(child)  # like "start notepad", it was meant to stay

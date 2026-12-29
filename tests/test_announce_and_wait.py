@@ -11,7 +11,7 @@ import time
 import types
 
 import pytest
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 SpeechMode = enum.IntEnum("SpeechMode", {"off": 0, "beeps": 1, "talk": 2, "onDemand": 3})
 
@@ -457,7 +457,7 @@ def test_the_stop_command_ends_the_wait_at_once(engine, speech, start, ends, par
 	begun = time.monotonic()
 	assert engine.cancel_all() == 1
 	ends()
-	assert time.monotonic() - begun < 2 and speech.said == ["message"]
+	assert time.monotonic() - begun < at_most(2) and speech.said == ["message"]
 	assert history.entries()[0].result == history.STOPPED
 
 

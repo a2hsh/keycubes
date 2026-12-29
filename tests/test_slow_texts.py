@@ -8,20 +8,16 @@ import ast
 import datetime
 import importlib
 import inspect
-import os
 import pkgutil
 import re
 import time
 import types
 
 import pytest
+from keycubes_helpers import at_most
 
 pytest.importorskip("nh3")
 pytest.importorskip("markdown")
-
-# For a text of 60,000 characters. Quadratic time would be minutes, so there is room for the shared computers that run the
-# tests of the repository. Some of them are several times slower, and all are busy with other tests.
-LONGEST_S = 10 if os.environ.get("CI") else 2.5
 
 REPEATED = (
 	"a", "1", "_", " ", "\n", "\r\n", "\t", '"', "'", "\\", '\\"', '"\\', "\\\n", "{", "{a", "{{a", "{global:", "{global:{a}", "{secret:a}",
@@ -215,7 +211,7 @@ def test_functions_that_read_texts_of_others(engine, name):
 			function(text)
 		except Exception:  # most of these texts mean nothing
 			pass
-		assert time.thread_time() - start < LONGEST_S, repr(text[:20])
+		assert time.thread_time() - start < at_most(2.5), repr(text[:20])
 
 
 def test_no_function_is_forgotten(engine):

@@ -19,7 +19,13 @@ concurrency:
 
 jobs:
   test:
-    name: Lint and tests
+    name: Lint and tests, part ${{ matrix.part }}
+    # A tag releases a commit that has already passed, see the job "draft".
+    if: github.ref_type != 'tag'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     # The tests use the clipboard, the credentials and the programs of Windows.
     runs-on: windows-latest
     timeout-minutes: 40
@@ -31,9 +37,18 @@ jobs:
       - name: Lint
         run: uvx -q ruff@0.14.5 check --no-cache addon/globalPlugins/keycubes tests examples
       - name: Tests
-        run: >-
-          uv run -q --no-project --python 3.13 --with pytest --with pytest-xdist --with markdown --with nh3
-          pytest -q -p no:cacheprovider -n auto --tb=short tests
+        shell: bash
+        env:
+          PART: ${{ matrix.part }}
+          PARTS: ${{ strategy.job-total }}
+        run: |
+          files=()
+          number=0
+          for file in tests/test_*.py; do
+            if (( number++ % PARTS == PART - 1 )); then files+=("$file"); fi
+          done
+          uv run -q --no-project --python 3.13 --with pytest --with pytest-xdist --with markdown --with nh3 \
+            pytest -q -p no:cacheprovider -n auto --tb=short "${files[@]}"
 
   package:
     name: Package
@@ -76,12 +91,24 @@ jobs:
   draft:
     name: Draft of the release
     if: github.ref_type == 'tag'
-    needs: [test, package]
+    needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      actions: read
     steps:
+      - name: Check that this commit has passed on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          passed=$(gh run list --workflow build.yml --branch main --event push --commit "$GITHUB_SHA" --status success \
+            --json databaseId --jq length)
+          if [[ $passed == 0 ]]; then
+            echo "::error::The tests of this commit have not passed on main. Wait for them, then run this job again."
+            exit 1
+          fi
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           merge-multiple: true

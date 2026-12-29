@@ -5,7 +5,7 @@ import time
 import types
 
 import pytest
-from keycubes_helpers import Explorer, action
+from keycubes_helpers import Explorer, action, at_most
 
 SELECTION, CLIPBOARD = "selection", "clipboard"
 BOTH = [SELECTION, CLIPBOARD]
@@ -193,7 +193,7 @@ def test_a_folder_window_that_is_slow_does_not_hold_up_nvda(desk, nvda, manager,
 	workflow = Workflow(name="W", actions=[say], onStart=[], onFinish=[], inputChain=[SELECTION], inputAccepts=["files"])
 	began = time.monotonic()
 	engine.run_workflow(workflow)
-	assert time.monotonic() - began < 0.3
+	assert time.monotonic() - began < at_most(0.3)
 	manager.name, nvda.app = "other", "notepad"  # the user goes on; the selection is the one from before
 	nvda.pump_until(lambda: not engine.is_running(workflow.id))
 	assert nvda.spoken == [desk.path("a.pdf")]

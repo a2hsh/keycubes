@@ -3,6 +3,16 @@
 import os
 import types
 
+# The computers that run the tests on GitHub are shared. The same test can take several times longer there than an hour
+# before. What these limits are for is far beyond that: something that hangs, or a time that grows with the square of
+# the length.
+_ROOM = 5 if os.environ.get("CI") else 1
+
+
+def at_most(seconds):
+	"""The longest time that something may take in a test. Use it for every limit that is measured by the clock."""
+	return seconds * _ROOM
+
 
 def action(type_, **params):
 	from keycubes.model import Action

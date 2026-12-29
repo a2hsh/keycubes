@@ -8,7 +8,7 @@ import urllib.parse
 import weakref
 
 import pytest
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 SECRET = "tok/en & 1234"
 
@@ -169,7 +169,7 @@ def test_a_very_long_text(engine):
 	text = "\\\\%25&amp;+^\n" * 500_000
 	started = time.monotonic()
 	assert not secrets.are_in(text) and secrets.are_in(text + urllib.parse.quote(SECRET))
-	assert time.monotonic() - started < 10
+	assert time.monotonic() - started < at_most(10)
 
 
 def test_the_values_are_gone_after_the_run(run, step, nvda, secret):

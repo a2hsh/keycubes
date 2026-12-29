@@ -4,7 +4,7 @@ import json
 import time
 
 import pytest
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 OPENAI = "https://api.openai.com/v1"
@@ -478,4 +478,4 @@ def test_the_end_of_an_address_is_left_out_quickly(nvda, end):
 	assert services.clean_address("https://a.example/v1" + end) == "https://a.example/v1"
 	started = time.perf_counter()
 	services.clean_address("https://a.example/v1" + "/" * 20000 + "x")
-	assert time.perf_counter() - started < 1
+	assert time.perf_counter() - started < at_most(1)

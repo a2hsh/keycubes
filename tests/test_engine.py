@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 
 @pytest.fixture
@@ -318,7 +318,7 @@ def test_a_stop_during_a_long_call_ends_the_wait_soon(engine, nvda, monkeypatch)
 
 	thread, outcome = _in_worker(lambda: engine._call_on_main(long, stop=stop))
 	nvda.pump_until(lambda: took)
-	assert isinstance(outcome[0], engine.WorkflowCancelled) and 0.25 < took[0] < 2
+	assert isinstance(outcome[0], engine.WorkflowCancelled) and 0.25 < took[0] < at_most(2)
 
 
 def test_a_stop_before_the_main_thread_begins(engine, nvda):

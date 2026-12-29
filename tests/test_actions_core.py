@@ -9,7 +9,7 @@ import types
 
 import pytest
 
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 
 @pytest.fixture
@@ -107,7 +107,7 @@ def test_length_of_a_post_for_other_signs(output):
 def test_a_long_text_is_measured_quickly(output, part):
 	started = time.monotonic()
 	output("transformText", part * 50000, operation="postLength")
-	assert time.monotonic() - started < 2
+	assert time.monotonic() - started < at_most(2)
 
 
 def test_keep_last_lines(output):
@@ -666,7 +666,7 @@ def test_replace_in_a_long_text(engine):
 		looks = []
 		start = time.perf_counter()
 		assert replace_by_list(text, entries, str, lambda: looks.append(1)) == expected
-		assert time.perf_counter() - start < 15 and len(looks) > 10
+		assert time.perf_counter() - start < at_most(15) and len(looks) > 10
 
 
 def test_replace_can_be_stopped(engine):

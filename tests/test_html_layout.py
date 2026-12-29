@@ -5,6 +5,7 @@ import re
 import time
 
 import pytest
+from keycubes_helpers import at_most
 
 pytest.importorskip("nh3")
 pytest.importorskip("markdown")
@@ -228,7 +229,7 @@ def test_descriptions_of_pictures_that_are_long_together(clean):
 	"""Each one was short enough, but 2 million "&" in one text took 25 seconds."""
 	start = time.perf_counter()
 	html = clean("<p>before</p>" + ('<img alt="' + "&" * 99_000 + '">') * 20 + "<p>after</p>")
-	assert time.perf_counter() - start < 8
+	assert time.perf_counter() - start < at_most(8)
 	assert html.count("&amp;") == 20 * 99_000 and "before" in html and "after" in html
 
 
@@ -250,4 +251,4 @@ def test_cleaning_does_not_take_long(clean, piece):
 	"""nh3 needed 24 seconds for a million "&", and hours for a million <div>."""
 	start = time.perf_counter()
 	clean(piece * (1_000_000 // len(piece)))
-	assert time.perf_counter() - start < 15
+	assert time.perf_counter() - start < at_most(15)

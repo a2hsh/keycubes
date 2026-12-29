@@ -5,6 +5,7 @@ import re
 import time
 
 import pytest
+from keycubes_helpers import at_most
 
 pytest.importorskip("nh3")
 pytest.importorskip("markdown")
@@ -58,7 +59,7 @@ def test_no_text_takes_long(html, piece):
 	"""Python-Markdown needs minutes for some of these."""
 	start = time.perf_counter()
 	result = html.markdown_to_html(piece * (30000 // len(piece)), keep_lines=True)
-	assert result and time.perf_counter() - start < 5
+	assert result and time.perf_counter() - start < at_most(5)
 
 
 def test_what_cannot_be_converted_is_shown_as_it_is(html):

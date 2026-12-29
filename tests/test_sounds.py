@@ -12,7 +12,7 @@ import wave
 import weakref
 
 import pytest
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 
 class Purpose(enum.Enum):
@@ -380,7 +380,7 @@ def test_a_device_that_does_not_answer_cannot_block_nvda(audio, nvda, monkeypatc
 	sounds.play(sounds.tone("done"))
 	started = time.monotonic()
 	sounds.stop()
-	assert time.monotonic() - started < 2
+	assert time.monotonic() - started < at_most(2)
 
 
 def test_the_end_of_the_plugin(audio, nvda):

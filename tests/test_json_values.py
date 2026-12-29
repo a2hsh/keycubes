@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 _FORECAST = '{"current": {"temperature_2m": 27.70, "sky": null, "day": true}, "daily": {"max": [30.8, 31]}}'
 
@@ -195,7 +195,7 @@ def test_a_large_text_is_fast(fill):
 	assert len(text) > 9_000_000
 	started = time.perf_counter()
 	assert fill("{d.rows.0.id}" * 20 + "{d.rows.89999.id}", d=text).endswith("89999")
-	assert time.perf_counter() - started < 5
+	assert time.perf_counter() - started < at_most(5)
 
 
 def test_names_in_the_text_can_have_dots(fill):

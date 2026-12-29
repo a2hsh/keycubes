@@ -6,7 +6,7 @@ import time
 
 import pytest
 from conftest import PACKAGE_DIR
-from keycubes_helpers import action, run_from
+from keycubes_helpers import action, at_most, run_from
 
 
 @pytest.fixture
@@ -317,7 +317,7 @@ def test_searching_for_credentials_in_a_long_text_is_fast(transfer):
 	start = time.perf_counter()
 	for text in ("a" * 200000, "token " * 40000, "a-" * 100000):
 		assert list(transfer._credentials(text)) == []
-	assert time.perf_counter() - start < 2
+	assert time.perf_counter() - start < at_most(2)
 
 
 def test_candidate_labels_say_what_is_listed(transfer):
@@ -701,4 +701,4 @@ def test_looking_for_credentials_is_fast(transfer):
 	"""It runs on the main thread. This text once took half a minute."""
 	started = time.monotonic()
 	assert list(transfer._credentials("token" * 12000 + "\nmy.api-key_2: abcdef")) == [("my.api-key_2", "abcdef")]
-	assert time.monotonic() - started < 5
+	assert time.monotonic() - started < at_most(5)

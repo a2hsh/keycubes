@@ -9,7 +9,7 @@ import time
 import types
 
 import pytest
-from keycubes_helpers import action
+from keycubes_helpers import action, at_most
 
 # Much longer than any test takes: whoever waits for that has not been stopped.
 _LONG_MINUTES = 60
@@ -79,7 +79,7 @@ def spoken(run, nvda, engine):
 		del nvda.spoken[:]
 		started = time.monotonic()
 		run(list(actions), **{"onStart": [], "onFinish": ["speak"], **fields})
-		assert time.monotonic() - started < 60  # and not an hour, see _LONG_MINUTES
+		assert time.monotonic() - started < at_most(60)  # and not an hour, see _LONG_MINUTES
 		assert not engine.running() and not engine._at_end
 		assert not [thread for thread in threading.enumerate() if thread.name == "Keycubes-meanwhile"]
 		return list(nvda.spoken)

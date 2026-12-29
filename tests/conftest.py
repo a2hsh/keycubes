@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from keycubes_helpers import Items, action
+from keycubes_helpers import Items, action, at_most
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent / "addon" / "globalPlugins" / "keycubes"
 
@@ -144,7 +144,7 @@ class Nvda:
 			fn(*args, **kwargs)
 
 	def pump_until(self, condition, timeout=5.0):
-		deadline = time.monotonic() + timeout
+		deadline = time.monotonic() + at_most(timeout)
 		while not condition():
 			assert time.monotonic() < deadline, "timed out; spoken so far: %r" % self.spoken
 			self.pump()
