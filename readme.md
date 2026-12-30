@@ -2,15 +2,21 @@
 
 Small cubes. One key. Build what you need.
 
-<p lang="ar" dir="rtl"><a href="addon/doc/ar/readme.md">دليل Keycubes بالعربية، وفيه طريقة التثبيت</a></p>
+<p lang="ar" dir="rtl"><a href="https://github.com/a2hsh/keycubes/releases/latest/download/keycubes.nvda-addon">تنزيل Keycubes</a>، ثم <a href="addon/doc/ar/readme.md">دليلها بالعربية، وفيه طريقة التثبيت</a></p>
+
+## Download
+
+**[Download Keycubes](https://github.com/a2hsh/keycubes/releases/latest/download/keycubes.nvda-addon)** (free beta, for NVDA 2026.1 or later)
+
+Open the downloaded file, confirm the installation, and restart NVDA when it asks. Then open the NVDA menu, go to Tools, and choose **Keycubes...**. You are asked whether to add some ready-made workflows to start with.
+
+To ask an AI model, you also need a service such as Google Gemini, or the program Ollama on your own computer. A service may charge you. Everything else works without one.
+
+## What you can do with it
 
 Keycubes is an add-on for the NVDA screen reader that runs several steps with one key. You put the steps, called actions, together into a workflow. You start it with a key, or let it start by itself. You do not need to know programming, and those who do can use scripts and web services.
 
-## This is a beta
-
-Keycubes is ready to try, and few people have used it so far. Things can still change, and some may not work on your computer. [Make a backup](docs/user-guide.md#backing-up-or-moving-to-another-computer) from time to time. If something goes wrong, or is hard to understand, please [tell us in a form](https://github.com/a2hsh/keycubes/issues/new/choose).
-
-## What you can do with it
+Some examples:
 
 - Hear the time, the date and the battery level with one key.
 - Have an AI service describe the picture you are on, and ask it more about the picture.
@@ -23,15 +29,9 @@ Keycubes is ready to try, and few people have used it so far. Things can still c
 
 Workflows are grouped in categories. NVDA+Shift+K opens a spoken menu of them, and the focus stays in your app. A category can be limited to certain apps, so the same key can do one thing in Word and another in your browser.
 
-## Install and start
+## This is a beta
 
-Keycubes requires NVDA 2026.1 or later.
-
-1. Download the latest release from the [releases page](https://github.com/a2hsh/keycubes/releases/latest), or use this [direct link to the latest version](https://github.com/a2hsh/keycubes/releases/latest/download/keycubes.nvda-addon).
-2. Open the file, confirm the installation, and restart NVDA when it asks.
-3. Open the NVDA menu, go to Tools, and choose **Keycubes...**. You are asked whether to add some ready-made workflows to start with.
-
-To ask an AI model, you also need a service such as Google Gemini, or the program Ollama on your own computer. A service may charge you.
+Keycubes is ready to try, and few people have used it so far. Things can still change, and some may not work on your computer. [Make a backup](docs/user-guide.md#backing-up-or-moving-to-another-computer) from time to time. If something goes wrong, or is hard to understand, please [tell us in a form](https://github.com/a2hsh/keycubes/issues/new/choose).
 
 ## The guide
 
